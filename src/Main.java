@@ -64,19 +64,12 @@ void main() {
     int min = randomNums[0];
     int sum = 0;
 
-    for (int i = 1; i < randomNums.length; i++){
-        if (randomNums[i] > max){
-            max = randomNums[i];
-        }
+    for (int i = 0; i < randomNums.length; i++) {
+        if (randomNums[i] > max) max = randomNums[i];
+        if (randomNums[i] < min) min = randomNums[i];
+        sum += randomNums[i];
     }
-    for (int i = 1; i < randomNums.length; i++){
-        if (randomNums[i] < min){
-            min = randomNums[i];
-        }
-    }
-    for (int i = 0; i < randomNums.length; i++){
-        sum = sum + randomNums[i];
-    }
+
     double average = (double)sum / randomNums.length;
 
     System.out.println("Массив случайных чисел:");
